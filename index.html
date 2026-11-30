@@ -14,7 +14,7 @@
       --navy-2: #2c3e5a;
       --teal: #4a9a94;
       --gold: #d4b06a;
-      --bg: #f4f5f7;
+      --bg: #f3f5f8;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
@@ -48,18 +48,39 @@
 
     /* ---------- Hero ---------- */
     .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #3f7f7a 140%);
-      color: #fff; text-align: center; padding: 100px 24px 110px;
+      position: relative; overflow: hidden; color: #fff; padding: 90px 24px 100px;
+      background:
+        radial-gradient(800px 380px at 88% 8%, rgba(74,154,148,.30), transparent 60%),
+        radial-gradient(700px 380px at 0% 100%, rgba(212,176,106,.14), transparent 60%),
+        linear-gradient(135deg, #0e1830 0%, #1a2a4a 100%);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 26px 26px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+      mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+    }
+    .hero-inner {
+      position: relative; max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.35fr .85fr; gap: 56px; align-items: center;
     }
     .badge {
       display: inline-block; padding: 6px 16px; border-radius: 999px;
-      border: 1px solid rgba(74,154,148,.6); color: var(--teal);
-      font-size: .85rem; font-weight: 600; margin-bottom: 22px; letter-spacing: .5px;
+      border: 1px solid rgba(74,154,148,.6); background: rgba(74,154,148,.10); color: #7fcfc8;
+      font-size: .82rem; font-weight: 600; margin-bottom: 22px; letter-spacing: .6px;
     }
-    .hero h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); font-weight: 800; line-height: 1.15; }
+    .eyebrow { color: #94a3b8; font-size: 1.05rem; font-weight: 500; }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 800; line-height: 1.08; letter-spacing: -.5px; }
     .hero h1 span { color: var(--gold); }
-    .hero .tagline { margin: 18px auto 0; max-width: 660px; color: #cbd5e1; font-size: 1.1rem; }
-    .hero-buttons { margin-top: 36px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .role { margin-top: 8px; font-size: 1.3rem; font-weight: 600; color: #e2e8f0; }
+    .hero .tagline { margin-top: 18px; max-width: 560px; color: #b6c2d4; font-size: 1.04rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .chip {
+      padding: 6px 14px; border-radius: 8px; font-size: .84rem; font-weight: 600; color: #dbe5f1;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    }
+    .hero-buttons { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
     .btn {
       padding: 12px 28px; border-radius: 8px; font-weight: 600; font-size: .95rem;
       transition: transform .2s, box-shadow .2s, background .2s; display: inline-block;
@@ -68,6 +89,23 @@
     .btn-primary { background: var(--teal); color: #10202e; box-shadow: 0 6px 18px rgba(74,154,148,.28); }
     .btn-outline { border: 1.5px solid #94a3b8; color: #fff; }
     .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-card {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+      border-radius: 20px; padding: 30px 28px; backdrop-filter: blur(8px);
+      box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    }
+    .avatar {
+      width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center;
+      font-size: 1.9rem; font-weight: 800; letter-spacing: 1px; color: var(--gold);
+      background: linear-gradient(#16243f, #16243f) padding-box, linear-gradient(135deg, var(--teal), var(--gold)) border-box;
+      border: 3px solid transparent;
+    }
+    .hero-card h3 { text-align: center; font-size: 1.15rem; }
+    .hero-card .sub { text-align: center; color: #94a3b8; font-size: .86rem; margin-bottom: 18px; }
+    .hc-row { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.10); }
+    .hc-row small { display: block; color: #8ea0b8; font-size: .72rem; text-transform: uppercase; letter-spacing: .9px; }
+    .hc-row strong { font-size: .93rem; color: #f1f5f9; font-weight: 600; }
 
     /* ---------- Sections ---------- */
     section { max-width: 1100px; margin: 0 auto; padding: 80px 24px 10px; }
@@ -145,7 +183,8 @@
     /* ---------- Responsive ---------- */
     @media (max-width: 760px) {
       .about-grid { grid-template-columns: 1fr; }
-      .hero { padding: 70px 20px 80px; }
+      .hero { padding: 64px 20px 72px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
       section { padding-top: 60px; }
       .nav-inner { justify-content: center; }
       .nav-links { gap: 16px; justify-content: center; }
@@ -171,12 +210,34 @@
 
   <!-- ===== HERO ===== -->
   <header class="hero" id="home">
-    <div class="badge">MBA Student &bull; Aspiring Business Analyst</div>
-    <h1>Hi, I'm <span>Arpit Rawat</span></h1>
-    <p class="tagline">I turn data into clear insights and business decisions using Excel, Power BI, SQL, Python and statistical analysis.</p>
-    <div class="hero-buttons">
-      <a href="#projects" class="btn btn-primary">View My Work</a>
-      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="badge">MBA Student &bull; Aspiring Business Analyst</div>
+        <p class="eyebrow">Hello, I'm</p>
+        <h1>Arpit <span>Rawat</span></h1>
+        <p class="role">Aspiring Business Analyst</p>
+        <p class="tagline">I turn data into clear insights and business decisions using Excel, Power BI, SQL, Python and statistical analysis.</p>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Excel</span>
+          <span class="chip">Power BI</span>
+          <span class="chip">SQL</span>
+          <span class="chip">Hypothesis Testing</span>
+        </div>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="avatar">AR</div>
+        <h3>Arpit Rawat</h3>
+        <p class="sub">Business Analytics &bull; Finance &bull; Operations</p>
+        <div class="hc-row"><small>Studying</small><strong>MBA, Lovely Professional University</strong></div>
+        <div class="hc-row"><small>Graduated</small><strong>BBA (Finance), 2024</strong></div>
+        <div class="hc-row"><small>Experience</small><strong>Operations, FirstCry (Dec 2024 &ndash; Mar 2026)</strong></div>
+        <div class="hc-row"><small>Focus</small><strong>Data analysis &amp; business insights</strong></div>
+      </aside>
     </div>
   </header>
 
@@ -186,12 +247,12 @@
     <div class="about-grid">
       <div class="about-text">
         <p>I am a BBA (Finance) graduate, currently pursuing an MBA at Lovely Professional University, with a strong interest in business analytics. I have a solid foundation in management principles, financial analysis, marketing strategy and organisational culture.</p>
-        <p>I combine this business knowledge with technical tools such as Excel, Power BI, SQL and Python, and use statistics, including hypothesis testing, to support decisions with evidence. Alongside my studies, I work in operations at FirstCry, where I handle order processing, inventory and logistics using CRM tools and Excel. I am looking to build my career as a Business Analyst.</p>
+        <p>I combine this business knowledge with technical tools such as Excel, Power BI, SQL and Python, and use statistics, including hypothesis testing, to support decisions with evidence. Previously, I worked in operations at FirstCry, where I handled order processing, inventory and logistics using CRM tools and Excel. I am looking to build my career as a Business Analyst.</p>
       </div>
       <aside class="facts">
         <h3>Quick Facts</h3>
         <div class="fact"><small>Currently</small><strong>Pursuing MBA, LPU</strong></div>
-        <div class="fact"><small>Working at</small><strong>FirstCry (Digital Age Pvt. Ltd.)</strong></div>
+        <div class="fact"><small>Previously</small><strong>Operations at FirstCry</strong></div>
         <div class="fact"><small>Career Goal</small><strong>Business Analyst</strong></div>
         <div class="fact"><small>Languages</small><strong>Hindi, English</strong></div>
       </aside>
@@ -211,7 +272,7 @@
       <div class="card">
         <div class="icon">X</div>
         <h3>Microsoft Excel</h3>
-        <p>Data cleaning, formulas, pivot tables and reports, used daily in operations work.</p>
+        <p>Data cleaning, formulas, pivot tables and reports, used extensively in operations work.</p>
       </div>
       <div class="card">
         <div class="icon">&sigma;</div>
@@ -243,15 +304,15 @@
 
       <div class="timeline-item">
         <div class="timeline-head">
-          <h3>Operations <span class="current">Current</span></h3>
-          <span class="date">Dec 2024 &ndash; Present</span>
+          <h3>Operations</h3>
+          <span class="date">Dec 2024 &ndash; Mar 2026</span>
         </div>
         <div class="place">Digital Age Private Ltd. (FirstCry)</div>
         <ul>
-          <li>Coordinate day-to-day operations to ensure timely order processing, inventory management and smooth logistics workflows using CRM tools and Excel.</li>
-          <li>Work with cross-functional teams (warehousing, customer support and vendors) to improve supply chain efficiency and resolve operational bottlenecks.</li>
-          <li>Handle customer escalations by coordinating with logistics and other teams for quick resolution.</li>
-          <li>Escalate issues to the concerned departments to speed up resolution of ongoing cases.</li>
+          <li>Coordinated day-to-day operations to ensure timely order processing, inventory management and smooth logistics workflows using CRM tools and Excel.</li>
+          <li>Worked with cross-functional teams (warehousing, customer support and vendors) to improve supply chain efficiency and resolve operational bottlenecks.</li>
+          <li>Handled customer escalations by coordinating with logistics and other teams for quick resolution.</li>
+          <li>Escalated issues to the concerned departments to speed up resolution of ongoing cases.</li>
         </ul>
       </div>
 
