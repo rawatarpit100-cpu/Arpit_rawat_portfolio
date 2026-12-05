@@ -3,56 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Arpit Rawat, MBA student at Lovely Professional University and aspiring Business Analyst skilled in Excel, Power BI, SQL, Python and statistics.">
-  <title>Arpit Rawat | Aspiring Business Analyst</title>
+  <title>Arpit Rawat | MBA Student &amp; Aspiring Business Analyst</title>
+  <meta name="description" content="Portfolio of Arpit Rawat, MBA student at Lovely Professional University and aspiring Business Analyst. Excel, Power BI, SQL, Python and statistical analysis.">
+  <meta name="theme-color" content="#1F2A3D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arpit Rawat | Aspiring Business Analyst">
+  <meta property="og:description" content="MBA student at Lovely Professional University. Excel, Power BI, SQL, Python and statistical analysis.">
+  <meta property="og:image" content="https://rawatarpit100-cpu.github.io/Arpit_rawat_portfolio/arpit-rawat.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2A3D'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23D4B06A'%3EAR%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
   <style>
+    /* ============ Design tokens ============ */
     :root {
-      --navy: #1f2a3d;
-      --navy-2: #2c3e5a;
-      --teal: #4a9a94;
-      --gold: #d4b06a;
-      --bg: #f3f5f8;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --navy: #1F2A3D;
+      --navy-2: #2C3E5A;
+      --teal: #4A9A94;
+      --gold: #D4B06A;
+      --bg: #F3F5F8;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #5B6B80;
+      --border: #E2E8F0;
+      --teal-dark: #2F6F6A;   /* teal for small text on light backgrounds */
+      --teal-soft: #E8F1F0;
+      --ink: #14202F;         /* text on teal buttons */
+      --radius: 14px;
     }
+
+    /* ============ Base ============ */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.7;
+      color: var(--text); background: var(--bg); line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
+    img { max-width: 100%; display: block; }
     a { color: inherit; text-decoration: none; }
-
-    /* ---------- Navigation ---------- */
-    nav {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(31, 42, 61, 0.96);
-      backdrop-filter: blur(6px);
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px;
     }
-    .nav-inner {
-      max-width: 1100px; margin: 0 auto; padding: 16px 24px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-    }
-    .logo { color: #fff; font-weight: 800; font-size: 1.15rem; letter-spacing: .5px; }
-    .logo span { color: var(--teal); }
-    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
-    .nav-links a { color: #cbd5e1; font-size: .92rem; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover { color: var(--teal); }
+    section[id], header[id] { scroll-margin-top: 72px; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-    /* ---------- Hero ---------- */
+    /* ============ Navigation ============ */
+    nav { position: sticky; top: 0; z-index: 20; background: rgba(31, 42, 61, .96); backdrop-filter: blur(8px); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { color: #fff; font-weight: 800; font-size: 1.1rem; letter-spacing: .4px; }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 6px; }
+    .nav-links a {
+      color: #CBD5E1; font-size: .92rem; font-weight: 500; padding: 8px 12px; border-radius: 8px;
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+    .nav-links a.active { color: var(--gold); }
+    .menu-btn {
+      display: none; background: none; border: 1px solid rgba(255,255,255,.25); color: #fff;
+      padding: 7px 14px; border-radius: 8px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+    }
+
+    /* ============ Hero ============ */
     .hero {
-      position: relative; overflow: hidden; color: #fff; padding: 90px 24px 100px;
+      position: relative; overflow: hidden; color: #fff; padding: 84px 0 96px;
       background:
-        radial-gradient(800px 380px at 88% 8%, rgba(74,154,148,.30), transparent 60%),
-        radial-gradient(700px 380px at 0% 100%, rgba(212,176,106,.14), transparent 60%),
-        linear-gradient(135deg, #0e1830 0%, #1a2a4a 100%);
+        radial-gradient(760px 360px at 90% 5%, rgba(74,154,148,.32), transparent 60%),
+        radial-gradient(640px 340px at 0% 100%, rgba(212,176,106,.12), transparent 60%),
+        linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
     }
     .hero::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -62,142 +82,163 @@
       mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
     }
     .hero-inner {
-      position: relative; max-width: 1100px; margin: 0 auto;
-      display: grid; grid-template-columns: 1.35fr .85fr; gap: 56px; align-items: center;
+      position: relative; display: grid; grid-template-columns: 1.3fr .8fr; gap: 64px; align-items: center;
     }
     .badge {
-      display: inline-block; padding: 6px 16px; border-radius: 999px;
-      border: 1px solid rgba(74,154,148,.6); background: rgba(74,154,148,.10); color: #7fcfc8;
-      font-size: .82rem; font-weight: 600; margin-bottom: 22px; letter-spacing: .6px;
+      display: inline-block; padding: 6px 16px; border-radius: 999px; margin-bottom: 22px;
+      border: 1px solid rgba(74,154,148,.65); background: rgba(74,154,148,.12); color: #9ADAD3;
+      font-size: .82rem; font-weight: 600; letter-spacing: .5px;
     }
-    .eyebrow { color: #94a3b8; font-size: 1.05rem; font-weight: 500; }
+    .eyebrow { color: #A9B6C8; font-size: 1.05rem; font-weight: 500; }
     .hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 800; line-height: 1.08; letter-spacing: -.5px; }
     .hero h1 span { color: var(--gold); }
-    .role { margin-top: 8px; font-size: 1.3rem; font-weight: 600; color: #e2e8f0; }
-    .hero .tagline { margin-top: 18px; max-width: 560px; color: #b6c2d4; font-size: 1.04rem; }
+    .intro { margin-top: 20px; max-width: 540px; color: #C3CEDC; font-size: 1.06rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
     .chip {
-      padding: 6px 14px; border-radius: 8px; font-size: .84rem; font-weight: 600; color: #dbe5f1;
-      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+      padding: 6px 14px; border-radius: 8px; font-size: .84rem; font-weight: 600; color: #E2E8F0;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15);
     }
-    .hero-buttons { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
     .btn {
-      padding: 12px 28px; border-radius: 8px; font-weight: 600; font-size: .95rem;
-      transition: transform .2s, box-shadow .2s, background .2s; display: inline-block;
+      display: inline-block; padding: 12px 28px; border-radius: 8px; font-weight: 600; font-size: .95rem;
+      transition: transform .2s, box-shadow .2s, border-color .2s, color .2s;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--teal); color: #10202e; box-shadow: 0 6px 18px rgba(74,154,148,.28); }
-    .btn-outline { border: 1.5px solid #94a3b8; color: #fff; }
+    .btn-primary { background: var(--teal); color: var(--ink); box-shadow: 0 6px 18px rgba(74,154,148,.3); }
+    .btn-outline { border: 1.5px solid #94A3B8; color: #fff; }
     .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
 
-    .hero-card {
+    .profile-card {
       background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
-      border-radius: 20px; padding: 30px 28px; backdrop-filter: blur(8px);
-      box-shadow: 0 20px 50px rgba(0,0,0,.25);
+      border-radius: 20px; padding: 16px; backdrop-filter: blur(8px); box-shadow: 0 20px 50px rgba(0,0,0,.28);
+      max-width: 360px; justify-self: end; width: 100%;
     }
-    .avatar {
-      width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center;
-      font-size: 1.9rem; font-weight: 800; letter-spacing: 1px; color: var(--gold);
-      background: linear-gradient(#16243f, #16243f) padding-box, linear-gradient(135deg, var(--teal), var(--gold)) border-box;
-      border: 3px solid transparent;
+    .portrait {
+      width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center top;
+      border-radius: 14px; border: 2px solid rgba(212,176,106,.55);
     }
-    .hero-card h3 { text-align: center; font-size: 1.15rem; }
-    .hero-card .sub { text-align: center; color: #94a3b8; font-size: .86rem; margin-bottom: 18px; }
-    .hc-row { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.10); }
-    .hc-row small { display: block; color: #8ea0b8; font-size: .72rem; text-transform: uppercase; letter-spacing: .9px; }
-    .hc-row strong { font-size: .93rem; color: #f1f5f9; font-weight: 600; }
+    .profile-body { padding: 18px 8px 6px; }
+    .profile-body h2 { font-size: 1.15rem; line-height: 1.3; }
+    .profile-body .sub { color: #A9B6C8; font-size: .86rem; margin-bottom: 8px; }
+    .pc-row { padding: 11px 0; border-top: 1px solid rgba(255,255,255,.1); }
+    .pc-row small { display: block; color: #93A4BB; font-size: .7rem; text-transform: uppercase; letter-spacing: .9px; }
+    .pc-row strong { font-size: .92rem; font-weight: 600; color: #F1F5F9; }
 
-    /* ---------- Sections ---------- */
-    section { max-width: 1100px; margin: 0 auto; padding: 80px 24px 10px; }
-    .section-title { font-size: 2rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    /* ============ Sections ============ */
+    main section { padding: 84px 0 0; }
+    .section-title { font-size: 2rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
     .section-title::after {
-      content: ""; display: block; width: 56px; height: 4px; border-radius: 2px;
-      background: linear-gradient(90deg, var(--teal), var(--gold)); margin-top: 10px;
+      content: ""; display: block; width: 56px; height: 4px; border-radius: 2px; margin-top: 12px;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
     }
-    .section-sub { color: var(--muted); margin: 14px 0 34px; max-width: 620px; }
+    .section-sub { color: var(--muted); margin: 16px 0 0; max-width: 620px; }
 
-    /* ---------- About ---------- */
-    .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 30px; margin-top: 26px; }
-    .about-text p { margin-bottom: 14px; color: #334155; }
-    .facts { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    /* ============ About ============ */
+    .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; margin-top: 30px; }
+    .about-text p { color: #334155; margin-bottom: 16px; }
+    .facts { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; align-self: start; }
     .facts h3 { font-size: 1rem; color: var(--navy); margin-bottom: 14px; }
     .fact { display: flex; flex-direction: column; margin-bottom: 14px; }
     .fact:last-child { margin-bottom: 0; }
-    .fact small { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .8px; }
-    .fact strong { color: var(--navy); font-size: .98rem; }
+    .fact small { color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .8px; }
+    .fact strong { color: var(--navy); font-size: .96rem; }
 
-    /* ---------- Cards / Skills ---------- */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    /* ============ Skills ============ */
+    .group-title { margin: 34px 0 14px; font-size: .8rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--teal-dark); font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
       transition: transform .25s, box-shadow .25s, border-color .25s;
     }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(15,23,42,.09); border-color: var(--teal); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(31,42,61,.09); border-color: var(--teal); }
     .icon {
-      width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: var(--teal);
-      font-weight: 800; margin-bottom: 16px; font-size: 1.05rem;
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: var(--gold); font-weight: 800; font-size: 1rem;
     }
-    .card h3 { color: var(--navy); font-size: 1.1rem; margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: .93rem; }
+    .card h3 { color: var(--navy); font-size: 1.06rem; margin-bottom: 4px; }
+    .card p { color: var(--muted); font-size: .92rem; }
 
-    /* ---------- Timeline (Experience & Education) ---------- */
-    .timeline { border-left: 3px solid var(--teal); padding-left: 26px; margin-top: 28px; }
-    .timeline-item {
+    /* ============ Timelines ============ */
+    .timeline { border-left: 3px solid var(--teal); padding-left: 26px; margin-top: 30px; }
+    .t-item {
       position: relative; background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 24px; margin-bottom: 22px;
+      border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
     }
-    .timeline-item:last-child { margin-bottom: 0; }
-    .timeline-item::before {
-      content: ""; position: absolute; left: -36px; top: 30px; width: 16px; height: 16px;
-      background: var(--gold); border: 3px solid var(--bg); border-radius: 50%; box-shadow: 0 0 0 2px var(--teal);
+    .t-item:last-child { margin-bottom: 0; }
+    .t-item::before {
+      content: ""; position: absolute; left: -37px; top: 30px; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--gold); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--teal);
     }
-    .timeline-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-    .timeline-item h3 { color: var(--navy); font-size: 1.15rem; }
+    .t-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; }
+    .t-item h3 { color: var(--navy); font-size: 1.12rem; }
     .date { color: var(--muted); font-size: .85rem; font-weight: 600; white-space: nowrap; }
-    .current { background: #e8f1f0; color: #2f6f6a; padding: 2px 10px; border-radius: 999px; font-size: .75rem; font-weight: 700; margin-left: 6px; }
-    .timeline-item .place { color: #35807a; font-weight: 600; font-size: .95rem; }
-    .timeline-item p { color: var(--muted); margin-top: 8px; font-size: .94rem; }
-    .timeline-item ul { margin: 12px 0 0 18px; color: #475569; font-size: .94rem; }
-    .timeline-item li { margin-bottom: 6px; padding-left: 4px; }
-    .timeline-item li::marker { color: var(--teal); }
+    .place { color: var(--teal-dark); font-weight: 600; font-size: .95rem; }
+    .t-item p { color: var(--muted); margin-top: 8px; font-size: .94rem; }
+    .t-item ul { margin: 12px 0 0 18px; color: #475569; font-size: .94rem; }
+    .t-item li { margin-bottom: 6px; padding-left: 4px; }
+    .t-item li::marker { color: var(--teal); }
+    .pill { background: var(--teal-soft); color: var(--teal-dark); padding: 2px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700; margin-left: 6px; vertical-align: middle; }
 
-    /* ---------- Projects ---------- */
-    .project { display: flex; flex-direction: column; }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
-    .tag { background: #e8f1f0; color: #2f6f6a; padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
-    .project .link { margin-top: auto; color: #35807a; font-weight: 600; font-size: .93rem; }
-    .project .link:hover { color: var(--navy); }
+    .school { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+    .school div { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+    .school h3 { font-size: .98rem; color: var(--navy); }
+    .school p { color: var(--muted); font-size: .88rem; margin-top: 2px; }
 
-    /* ---------- Contact ---------- */
+    /* ============ Project ============ */
+    .project { display: flex; flex-direction: column; max-width: 420px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag { background: var(--teal-soft); color: var(--teal-dark); padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
+    .note { margin-top: 16px; color: var(--muted); font-size: .86rem; font-style: italic; }
+
+    /* ============ Contact ============ */
     .contact-box {
       background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff;
-      border-radius: 18px; padding: 50px 30px; text-align: center; margin-top: 10px;
+      border-radius: 18px; padding: 52px 30px; text-align: center;
     }
     .contact-box h2 { font-size: 1.9rem; font-weight: 800; }
-    .contact-box p { color: #cbd5e1; margin: 12px auto 28px; max-width: 520px; }
-    .contact-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .contact-box p { color: #CBD5E1; margin: 12px auto 28px; max-width: 520px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 
-    footer { text-align: center; color: var(--muted); font-size: .88rem; padding: 50px 24px 40px; }
+    footer { text-align: center; color: var(--muted); font-size: .88rem; padding: 52px 24px 40px; }
 
-    /* ---------- Responsive ---------- */
-    @media (max-width: 760px) {
+    /* ============ Responsive ============ */
+    @media (max-width: 960px) {
+      .hero-inner { gap: 40px; }
+    }
+    @media (max-width: 820px) {
+      .hero { padding: 60px 0 72px; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .profile-card { justify-self: start; max-width: 380px; }
       .about-grid { grid-template-columns: 1fr; }
-      .hero { padding: 64px 20px 72px; }
-      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-      section { padding-top: 60px; }
-      .nav-inner { justify-content: center; }
-      .nav-links { gap: 16px; justify-content: center; }
+      main section { padding-top: 64px; }
+      .school { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .js .menu-btn { display: block; }
+      .js .nav-links {
+        display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0;
+        background: var(--navy); padding: 8px 16px 16px; border-top: 1px solid rgba(255,255,255,.1);
+      }
+      .js .nav-links.open { display: flex; }
+      .js .nav-links a { padding: 12px 8px; }
+      /* Without JavaScript the links simply wrap under the logo */
+      html:not(.js) .nav-inner { height: auto; flex-direction: column; padding-top: 10px; padding-bottom: 10px; }
+      html:not(.js) .nav-links { flex-wrap: wrap; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
 
   <!-- ===== NAVIGATION ===== -->
-  <nav>
-    <div class="nav-inner">
+  <nav aria-label="Main navigation">
+    <div class="wrap nav-inner">
       <a href="#home" class="logo">Arpit<span>.</span>Rawat</a>
-      <div class="nav-links">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div class="nav-links" id="navLinks">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
@@ -210,14 +251,13 @@
 
   <!-- ===== HERO ===== -->
   <header class="hero" id="home">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <div class="badge">MBA Student &bull; Aspiring Business Analyst</div>
+    <div class="wrap hero-inner">
+      <div>
+        <div class="badge">MBA Student &middot; Aspiring Business Analyst</div>
         <p class="eyebrow">Hello, I'm</p>
         <h1>Arpit <span>Rawat</span></h1>
-        <p class="role">Aspiring Business Analyst</p>
-        <p class="tagline">I turn data into clear insights and business decisions using Excel, Power BI, SQL, Python and statistical analysis.</p>
-        <div class="chips">
+        <p class="intro">Arpit uses Excel, Power BI, SQL, Python, and statistical analysis to turn data into business insights.</p>
+        <div class="chips" aria-label="Key skills">
           <span class="chip">Python</span>
           <span class="chip">Excel</span>
           <span class="chip">Power BI</span>
@@ -229,190 +269,237 @@
           <a href="#contact" class="btn btn-outline">Get in Touch</a>
         </div>
       </div>
-      <aside class="hero-card">
-        <div class="avatar">AR</div>
-        <h3>Arpit Rawat</h3>
-        <p class="sub">Business Analytics &bull; Finance &bull; Operations</p>
-        <div class="hc-row"><small>Studying</small><strong>MBA, Lovely Professional University</strong></div>
-        <div class="hc-row"><small>Graduated</small><strong>BBA (Finance), 2024</strong></div>
-        <div class="hc-row"><small>Experience</small><strong>Operations, FirstCry (Dec 2024 &ndash; Mar 2026)</strong></div>
-        <div class="hc-row"><small>Focus</small><strong>Data analysis &amp; business insights</strong></div>
+
+      <aside class="profile-card" aria-label="Profile summary">
+        <img class="portrait" src="arpit-rawat.jpg" alt="Portrait of Arpit Rawat in a black suit and tie" width="720" height="720">
+        <div class="profile-body">
+          <h2>Arpit Rawat</h2>
+          <p class="sub">Business Analytics &middot; Finance &middot; Operations</p>
+          <div class="pc-row"><small>Studying</small><strong>MBA, Lovely Professional University</strong></div>
+          <div class="pc-row"><small>Previous degree</small><strong>BBA (Finance), 2024</strong></div>
+        </div>
       </aside>
     </div>
   </header>
 
-  <!-- ===== ABOUT ===== -->
-  <section id="about">
-    <h2 class="section-title">About Me</h2>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>I am a BBA (Finance) graduate, currently pursuing an MBA at Lovely Professional University, with a strong interest in business analytics. I have a solid foundation in management principles, financial analysis, marketing strategy and organisational culture.</p>
-        <p>I combine this business knowledge with technical tools such as Excel, Power BI, SQL and Python, and use statistics, including hypothesis testing, to support decisions with evidence. Previously, I worked in operations at FirstCry, where I handled order processing, inventory and logistics using CRM tools and Excel. I am looking to build my career as a Business Analyst.</p>
-      </div>
-      <aside class="facts">
-        <h3>Quick Facts</h3>
-        <div class="fact"><small>Currently</small><strong>Pursuing MBA, LPU</strong></div>
-        <div class="fact"><small>Previously</small><strong>Operations at FirstCry</strong></div>
-        <div class="fact"><small>Career Goal</small><strong>Business Analyst</strong></div>
-        <div class="fact"><small>Languages</small><strong>Hindi, English</strong></div>
-      </aside>
-    </div>
-  </section>
+  <main>
 
-  <!-- ===== SKILLS ===== -->
-  <section id="skills">
-    <h2 class="section-title">Skills</h2>
-    <p class="section-sub">The tools and methods I use to collect, clean, analyse and present data.</p>
-    <div class="grid">
-      <div class="card">
-        <div class="icon">Py</div>
-        <h3>Python</h3>
-        <p>Data analysis and automation to work with larger datasets efficiently.</p>
-      </div>
-      <div class="card">
-        <div class="icon">X</div>
-        <h3>Microsoft Excel</h3>
-        <p>Data cleaning, formulas, pivot tables and reports, used extensively in operations work.</p>
-      </div>
-      <div class="card">
-        <div class="icon">&sigma;</div>
-        <h3>Statistics &amp; Hypothesis Testing</h3>
-        <p>Testing assumptions and validating findings with statistical methods to back business decisions.</p>
-      </div>
-      <div class="card">
-        <div class="icon">BI</div>
-        <h3>Power BI</h3>
-        <p>Interactive dashboards and visual reports that make data easy to understand.</p>
-      </div>
-      <div class="card">
-        <div class="icon">SQL</div>
-        <h3>SQL</h3>
-        <p>Querying and organising data from databases to answer business questions.</p>
-      </div>
-      <div class="card">
-        <div class="icon">DM</div>
-        <h3>Data Management &amp; CRM</h3>
-        <p>Maintaining accurate records and managing orders and cases with CRM tools.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== EXPERIENCE ===== -->
-  <section id="experience">
-    <h2 class="section-title">Work Experience</h2>
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <div class="timeline-head">
-          <h3>Operations</h3>
-          <span class="date">Dec 2024 &ndash; Mar 2026</span>
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+      <div class="wrap">
+        <h2 class="section-title">About</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>Arpit is an MBA student at Lovely Professional University with a BBA (Finance) degree and a career focus on business analytics, finance and operations.</p>
+            <p>He works with Excel, Power BI, SQL and Python, and applies statistical analysis, including hypothesis testing, to turn data into business insights. His experience includes operations at FirstCry, where he worked on order processing, inventory and logistics using CRM tools and Excel, and an internship at Globe Capital Ltd.</p>
+            <p>Arpit is looking to build a career as a Business Analyst.</p>
+          </div>
+          <aside class="facts">
+            <h3>Quick Facts</h3>
+            <div class="fact"><small>Currently</small><strong>MBA, Lovely Professional University</strong></div>
+            <div class="fact"><small>Previous degree</small><strong>BBA (Finance), 2024</strong></div>
+            <div class="fact"><small>Career focus</small><strong>Business Analytics, Finance, Operations</strong></div>
+            <div class="fact"><small>Languages</small><strong>Hindi, English</strong></div>
+          </aside>
         </div>
-        <div class="place">Digital Age Private Ltd. (FirstCry)</div>
-        <ul>
-          <li>Coordinated day-to-day operations to ensure timely order processing, inventory management and smooth logistics workflows using CRM tools and Excel.</li>
-          <li>Worked with cross-functional teams (warehousing, customer support and vendors) to improve supply chain efficiency and resolve operational bottlenecks.</li>
-          <li>Handled customer escalations by coordinating with logistics and other teams for quick resolution.</li>
-          <li>Escalated issues to the concerned departments to speed up resolution of ongoing cases.</li>
-        </ul>
       </div>
+    </section>
 
-      <div class="timeline-item">
-        <div class="timeline-head">
-          <h3>Intern</h3>
-          <span class="date">Jun 2023 &ndash; Aug 2023</span>
+    <!-- ===== SKILLS ===== -->
+    <section id="skills">
+      <div class="wrap">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-sub">The tools and methods Arpit uses to collect, clean, analyse and present data.</p>
+
+        <h3 class="group-title">Tools</h3>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">Py</div>
+            <h3>Python</h3>
+            <p>Data analysis and automation.</p>
+          </div>
+          <div class="card">
+            <div class="icon">X</div>
+            <h3>Microsoft Excel</h3>
+            <p>Spreadsheet analysis and reporting, used in day-to-day operations work.</p>
+          </div>
+          <div class="card">
+            <div class="icon">BI</div>
+            <h3>Power BI</h3>
+            <p>Dashboards and visual reports.</p>
+          </div>
+          <div class="card">
+            <div class="icon">SQL</div>
+            <h3>SQL</h3>
+            <p>Querying and organising data in databases.</p>
+          </div>
         </div>
-        <div class="place">Globe Capital Ltd.</div>
-        <ul>
-          <li>Gained hands-on experience in data management, improving organisational efficiency and reporting accuracy.</li>
-          <li>Built communication skills through regular interaction with clients and team members.</li>
-          <li>Coordinated with cross-functional teams to achieve business goals.</li>
-          <li>Performed cold calling to generate leads and build client relationships.</li>
-        </ul>
-      </div>
 
-    </div>
-  </section>
-
-  <!-- ===== EDUCATION ===== -->
-  <section id="education">
-    <h2 class="section-title">Education</h2>
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <div class="timeline-head">
-          <h3>Master of Business Administration (MBA) <span class="current">Pursuing</span></h3>
+        <h3 class="group-title">Methods</h3>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">&sigma;</div>
+            <h3>Statistics &amp; Hypothesis Testing</h3>
+            <p>Testing assumptions and validating findings with statistical methods.</p>
+          </div>
+          <div class="card">
+            <div class="icon">DM</div>
+            <h3>Data Management &amp; CRM</h3>
+            <p>Maintaining accurate records and handling orders and cases with CRM tools.</p>
+          </div>
         </div>
-        <div class="place">Lovely Professional University (LPU)</div>
-        <p>Building on my finance background with management, business strategy and data-driven decision-making, focused on business analytics.</p>
       </div>
+    </section>
 
-      <div class="timeline-item">
-        <div class="timeline-head">
-          <h3>BBA (Finance)</h3>
-          <span class="date">2024</span>
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience">
+      <div class="wrap">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+
+          <div class="t-item">
+            <div class="t-head">
+              <h3>Operations</h3>
+              <span class="date">Dec 2024 &ndash; Mar 2026</span>
+            </div>
+            <div class="place">Digital Age Private Ltd. (FirstCry)</div>
+            <ul>
+              <li>Coordinated day-to-day operations covering order processing, inventory management and logistics, using CRM tools and Excel.</li>
+              <li>Worked with warehousing, customer support and vendor teams to improve supply chain efficiency and resolve operational bottlenecks.</li>
+              <li>Handled customer escalations by coordinating with logistics and other teams, and escalating issues to the relevant departments for faster resolution.</li>
+            </ul>
+          </div>
+
+          <div class="t-item">
+            <div class="t-head">
+              <h3>Intern</h3>
+              <span class="date">Jun 2023 &ndash; Aug 2023</span>
+            </div>
+            <div class="place">Globe Capital Ltd.</div>
+            <ul>
+              <li>Gained hands-on experience in data management and reporting accuracy.</li>
+              <li>Communicated with clients and team members, and coordinated with cross-functional teams.</li>
+              <li>Generated leads and built client relationships through cold calling.</li>
+            </ul>
+          </div>
+
         </div>
-        <div class="place">Dev Bhoomi Uttarakhand University, Dehradun</div>
       </div>
+    </section>
 
-      <div class="timeline-item">
-        <div class="timeline-head">
-          <h3>Class XII (Physics, Chemistry &amp; Mathematics)</h3>
-          <span class="date">2021</span>
+    <!-- ===== EDUCATION ===== -->
+    <section id="education">
+      <div class="wrap">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+
+          <div class="t-item">
+            <div class="t-head">
+              <h3>MBA <span class="pill">Pursuing</span></h3>
+            </div>
+            <div class="place">Lovely Professional University</div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-head">
+              <h3>BBA (Finance)</h3>
+              <span class="date">2024</span>
+            </div>
+            <div class="place">Dev Bhoomi Uttarakhand University, Dehradun</div>
+          </div>
+
         </div>
-        <div class="place">BR New Modern School, Pauri</div>
-        <p>Score: 78.6%</p>
-      </div>
 
-      <div class="timeline-item">
-        <div class="timeline-head">
-          <h3>Class X</h3>
-          <span class="date">2019</span>
+        <div class="school">
+          <div>
+            <h3>Class XII &middot; 2021 &middot; 78.6%</h3>
+            <p>BR New Modern School, Pauri</p>
+          </div>
+          <div>
+            <h3>Class X &middot; 2019 &middot; 85.6%</h3>
+            <p>St Thomas School, Pauri</p>
+          </div>
         </div>
-        <div class="place">St Thomas School, Pauri</div>
-        <p>Score: 85.6%</p>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- ===== PROJECTS ===== -->
-  <section id="projects">
-    <h2 class="section-title">Projects</h2>
-    <p class="section-sub">A selection of my work. More projects will be added soon.</p>
-    <div class="grid">
-      <!-- EDIT THIS CARD: replace the description with what you actually did in the project -->
-      <div class="card project">
-        <div class="icon">LS</div>
-        <h3>La Sapien Clothing Brand</h3>
-        <p>A clothing brand project covering the business side of building and presenting a fashion label. Add 1-2 lines here on what you did, for example the analysis, planning or tools you used.</p>
-        <div class="tag-row">
-          <span class="tag">Business Project</span>
-          <span class="tag">Brand</span>
-          <span class="tag">Analysis</span>
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects">
+      <div class="wrap">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-sub">Project details will be added here as they are completed.</p>
+        <div class="grid" style="margin-top:30px">
+          <!-- To describe this project, edit the paragraph below. To link it, add:
+               <a class="btn btn-primary" href="PROJECT-URL">View project</a> -->
+          <div class="card project">
+            <div class="icon">LS</div>
+            <h3>La Sapien Clothing Brand</h3>
+            <p>A clothing brand project.</p>
+            <div class="tag-row"><span class="tag">Clothing Brand</span></div>
+            <p class="note">More details coming soon.</p>
+          </div>
         </div>
-        <!-- Replace the link below with the project's own GitHub link once it is uploaded -->
-        <a class="link" href="https://github.com/rawatarpit100-cpu" target="_blank" rel="noopener">View on GitHub &rarr;</a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== CONTACT ===== -->
-  <section id="contact">
-    <div class="contact-box">
-      <h2>Let's Connect</h2>
-      <p>I am open to internships, opportunities and conversations about data and business analytics. Feel free to reach out.</p>
-      <div class="contact-links">
-        <a class="btn btn-primary" href="mailto:rawatarpit100@gmail.com">Email Me</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/in/arpit-rawat100" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-outline" href="https://github.com/rawatarpit100-cpu" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-outline" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <h2>Get in Touch</h2>
+          <p>Open to opportunities and conversations about data and business analytics.</p>
+          <div class="contact-links">
+            <a class="btn btn-primary" href="mailto:rawatarpit100@gmail.com">Email</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/arpit-rawat100" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn-outline" href="https://github.com/rawatarpit100-cpu" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <!-- Resume: upload resume.pdf to the repository, then remove these comment marks:
+            <a class="btn btn-outline" href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+            -->
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    &copy; 2026 Arpit Rawat. All rights reserved.
-  </footer>
+  </main>
 
+  <footer>&copy; 2026 Arpit Rawat</footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('menuBtn');
+      var links = document.getElementById('navLinks');
+      var anchors = links.querySelectorAll('a');
+
+      // Mobile menu
+      btn.addEventListener('click', function () {
+        var open = links.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      anchors.forEach(function (a) {
+        a.addEventListener('click', function () {
+          links.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Highlight the current section in the navigation
+      if ('IntersectionObserver' in window) {
+        var map = {};
+        anchors.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              anchors.forEach(function (a) { a.classList.remove('active'); });
+              if (map[e.target.id]) map[e.target.id].classList.add('active');
+            }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) obs.observe(el);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
